@@ -62,6 +62,7 @@ class ReadableDatabaseFactory(ABC):
     """
     Interface for factories that create readable database drivers.
     """
+    report_type: type[Report]
 
     @abstractmethod
     def create(self) -> ReadableDatabase: ...
@@ -84,6 +85,7 @@ class WritableDatabaseFactory(ABC):
     """
     Interface for factories that create writable database drivers.
     """
+    report_type: type[Report]
 
     @abstractmethod
     def create(self) -> WritableDatabase: ...
