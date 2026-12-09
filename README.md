@@ -12,11 +12,10 @@ PowerAPI supports the acquisition of raw metrics from a wide diversity of sensor
 As a middleware toolkit, PowerAPI offers the capability of assembling power meters *«à la carte»* to accommodate user requirements.
 
 ## About
-PowerAPI is an open-source project developed by the [Spirals project-team](https://team.inria.fr/spirals), a joint research group between the [University of Lille](https://www.univ-lille.fr) and [Inria](https://www.inria.fr).
+This open-source project is maintained by the [PowerAPI consortium](https://github.com/powerapi-ng).  
+To report bugs, submit feature ideas, or post feedback, please use the [Issues section](https://github.com/powerapi-ng/hwpc-sensor/issues) of this repo.
 
-More information about the project can be found on the [PowerAPI website](https://powerapi.org).
-
-## Mailing list
+The documentation is available [on the PowerAPI website](http://powerapi.org).  
 You can follow the latest news and asks questions by subscribing to our <a href="mailto:sympa@inria.fr?subject=subscribe powerapi">mailing list</a>.
 
 ## Contributing
