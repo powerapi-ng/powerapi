@@ -31,7 +31,7 @@ from multiprocessing import Manager
 from typing import Any
 
 from powerapi.processor.processor import Processor, ReportProcessor
-from powerapi.report import HWPCReport
+from powerapi.report import HWPCReport, Report
 
 from ._utils import (
     extract_container_id_from_k8s_cgroups_path,
@@ -74,11 +74,23 @@ class KubernetesProcessor(Processor):
             self.teardown()
             raise
 
+    def supported_report_types(self) -> Iterable[type[Report]]:
+        """
+        Return the supported report types accepted by the processor.
+        :return: Iterable of supported report types
+        """
+        return (
+            HWPCReport,
+        )
+
     def get_report_processors(self) -> Iterable[ReportProcessor[Any]]:
         """
         Return initialized report processors for all supported report types.
         :return: Iterable of initialized report processors
         """
+        if self.manager is None:
+            raise RuntimeError('Processor is not initialized')
+
         return (
             HWPCReportProcessor(self.metadata_registry),
         )
