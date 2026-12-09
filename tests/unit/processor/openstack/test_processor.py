@@ -193,6 +193,19 @@ def test_teardown_before_initialization_is_safe(openstack_processor, manager_moc
     manager_mock.shutdown.assert_not_called()
 
 
+def test_declared_report_types_match_initialized_handlers(openstack_processor):
+    """
+    Declare the same report classes before initialization as the handlers use afterward.
+    """
+    declared_types = set(openstack_processor.supported_report_types())
+    openstack_processor.initialize()
+
+    assert declared_types == {
+        handler.report_type
+        for handler in openstack_processor.get_report_processors()
+    }
+
+
 def test_get_report_processors(openstack_processor, metadata_registry_mock):
     """
     Return an HWPC report processor using the shared metadata registry.

@@ -26,13 +26,14 @@
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from typing import Any
 
 from powerapi.report import Report
 
 
-class ReportProcessor[R: Report]:
+class ReportProcessor[R: Report](ABC):
     """
     Process reports of a specific type.
     """
@@ -44,16 +45,16 @@ class ReportProcessor[R: Report]:
         """
         self.report_type = report_type
 
+    @abstractmethod
     def process(self, report: R) -> R | None:
         """
         Process or drop the incoming report.
         :param report: Report to process
         :return: The report, possibly modified, or None if dropped
         """
-        raise NotImplementedError()
 
 
-class Processor:
+class Processor(ABC):
     """
     Manage shared resources for report processors.
     """
@@ -62,15 +63,27 @@ class Processor:
         """
         Initialize shared processing resources.
         """
+        return
 
+    @abstractmethod
+    def supported_report_types(self) -> Iterable[type[Report]]:
+        """
+        Return the supported report types accepted by the processor.
+
+        This method can be called before initialization and does not acquire resources.
+        The result must match the report types exposed by `get_report_processors()` after initialization.
+        :return: Iterable of supported report types
+        """
+
+    @abstractmethod
     def get_report_processors(self) -> Iterable[ReportProcessor[Any]]:
         """
         Return initialized report processors for all supported report types.
         :return: Iterable of initialized report processors
         """
-        raise NotImplementedError()
 
     def teardown(self) -> None:
         """
         Clean up resources allocated during initialization.
         """
+        return

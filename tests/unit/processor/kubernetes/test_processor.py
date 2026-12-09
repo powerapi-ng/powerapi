@@ -209,6 +209,19 @@ def test_teardown_before_initialization_is_safe(kubernetes_processor, manager_mo
     manager_mock.shutdown.assert_not_called()
 
 
+def test_declared_report_types_match_initialized_handlers(kubernetes_processor):
+    """
+    Declare the same report classes before initialization as the handlers use afterward.
+    """
+    declared_types = set(kubernetes_processor.supported_report_types())
+    kubernetes_processor.initialize()
+
+    assert declared_types == {
+        handler.report_type
+        for handler in kubernetes_processor.get_report_processors()
+    }
+
+
 def test_get_report_processors(kubernetes_processor, metadata_registry_mock):
     """
     Return an HWPC report processor using the shared metadata registry.
