@@ -177,6 +177,7 @@ def test_common_cli_manager_registers_output_schemas():
         'json',
         'influxdb2',
         'clickhouse',
+        'opentelemetry',
     }
 
 

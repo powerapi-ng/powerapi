@@ -342,6 +342,16 @@ class PusherGenerator(DBActorGenerator[PusherActor, WritableDatabaseFactory]):
         from powerapi.database.clickhouse.driver import ClickHouseOutputFactory
         return ClickHouseOutputFactory(conf['model'], conf['host'], conf['port'], conf['username'], conf['password'], conf['database'])
 
+    @staticmethod
+    def _opentelemetry_database_factory(conf: dict) -> WritableDatabaseFactory:
+        """
+        Create an OpenTelemetry output database factory.
+        :param conf: Canonical OpenTelemetry output configuration.
+        :return: Configured OpenTelemetry output factory.
+        """
+        from powerapi.database.opentelemetry.driver import OpenTelemetryOutputFactory
+        return OpenTelemetryOutputFactory(conf['model'], endpoint=conf.get('endpoint'))
+
     def __init__(self):
         """
         Initialize a pusher generator with the built-in output types.
@@ -354,6 +364,7 @@ class PusherGenerator(DBActorGenerator[PusherActor, WritableDatabaseFactory]):
         self.add_db_factory('influxdb2', self._influxdb2_database_factory)
         self.add_db_factory('prometheus', self._prometheus_database_factory)
         self.add_db_factory('clickhouse', self._clickhouse_database_factory)
+        self.add_db_factory('opentelemetry', self._opentelemetry_database_factory)
 
     def _actor_factory(self, actor_name: str, main_config: dict, database_factory: WritableDatabaseFactory) -> PusherActor:
         """

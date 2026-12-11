@@ -40,13 +40,14 @@ mongodb = ["pymongo >= 3.7.2"]
 influxdb = ["influxdb-client >= 1.30.0"]
 prometheus = ["prometheus-client >= 0.9.0"]
 clickhouse = ["clickhouse-connect >= 1.0.0"]
+opentelemetry = ["opentelemetry-sdk >= 1.46.0", "opentelemetry-exporter-otlp >= 1.46.0"]
 
 # Plaforms:
 kubernetes = ["kubernetes >= 27.0.2"]
 openstack = ["openstacksdk >= 4.7.0"]
 
 # Aliases:
-all-databases = ["powerapi[mongodb, influxdb, prometheus, clickhouse]"]
+all-databases = ["powerapi[mongodb, influxdb, prometheus, clickhouse, opentelemetry]"]
 all-platforms = ["powerapi[kubernetes, openstack]"]
 everything = ["powerapi[all-databases, all-platforms]"]
 

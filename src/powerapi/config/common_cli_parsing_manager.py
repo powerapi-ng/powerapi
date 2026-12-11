@@ -260,6 +260,7 @@ class CommonCLIParsingManager(ConfigurationParsingManager):
         self._register_json_output_schema()
         self._register_influxdb2_output_schema()
         self._register_clickhouse_output_schema()
+        self._register_opentelemetry_output_schema()
 
     def _register_mongodb_output_schema(self):
         """
@@ -406,6 +407,18 @@ class CommonCLIParsingManager(ConfigurationParsingManager):
         )
 
         self.add_component('output', schema_clickhouse_output)
+
+    def _register_opentelemetry_output_schema(self):
+        """
+        Register the OpenTelemetry output schema.
+        """
+        schema_opentelemetry_output = PusherSchema('opentelemetry')
+
+        schema_opentelemetry_output.add_argument(
+            'endpoint',
+            help_text='Full OTLP/HTTP metrics URL. If omitted, the SDK checks OTEL_EXPORTER_OTLP_METRICS_ENDPOINT.',
+        )
+        self.add_component('output', schema_opentelemetry_output)
 
     def _register_pre_processor_schemas(self):
         """
