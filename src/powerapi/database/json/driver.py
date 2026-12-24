@@ -91,10 +91,7 @@ class JsonInput(ReadableDatabase):
         Return a generator that yields reports from the JSON file.
         :return: Iterator of reports
         """
-        while True:
-            line = self._file.readline()
-            if line is None:
-                break
+        for line in self._file:
             yield self._report_decoder.decode(line)
 
     def read(self, stream_mode: bool = False) -> Iterable[Report]:
